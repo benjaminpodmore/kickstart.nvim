@@ -601,7 +601,8 @@ require('lazy').setup({
       ---@type table<string, vim.lsp.Config>
       local servers = {
         -- clangd = {},
-        -- gopls = {},
+        gopls = {},
+        basedpyright = {},
         -- pyright = {},
         -- rust_analyzer = {},
         --
@@ -985,6 +986,10 @@ require('lazy').setup({
     },
   },
 })
+
+vim.keymap.set('n', '<leader>?', function()
+  require('custom.cheatsheet').show()
+end, { desc = 'Cheatsheet' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
